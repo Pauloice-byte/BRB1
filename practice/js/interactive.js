@@ -54,6 +54,138 @@ const unit = Number(interactiveParams.get("unit") || 1);
 
 const page = Number(interactiveParams.get("page") || 1);
 
+   /* =========================================
+   INTERACTIVE PAGE NAVIGATION
+========================================= */
+
+const previousPageBtn = document.getElementById(
+    "previous-interactive-page"
+);
+
+const nextPageBtn = document.getElementById(
+    "next-interactive-page"
+);
+
+const pagePosition = document.getElementById(
+    "interactive-page-position"
+);
+
+// Page numbers follow the existing book navigation.
+const studentBookPages = {
+    1: [6, 7, 8, 9, 10, 11],
+    2: [12, 13, 14, 15, 16, 17],
+    3: [18, 19, 20, 21, 22, 23, 24, 25],
+    4: [26, 27, 28, 29, 30, 31],
+    5: [32, 33, 34, 35, 36, 37],
+    6: [38, 39, 40, 41, 42, 43, 44, 45],
+    7: [46, 47, 48, 49, 50, 51],
+    8: [52, 53, 54, 55, 56, 57],
+    9: [58, 59, 60, 61, 62, 63, 64, 65],
+    10: [66, 67, 68, 69, 70, 71],
+    11: [72, 73, 74, 75, 76, 77],
+    12: [78, 79, 80, 81, 82, 83, 84, 85]
+};
+
+const activityBookPages = {
+    1: [106, 107],
+    2: [107, 108],
+    3: [109, 110],
+    4: [111, 112],
+    5: [113, 114],
+    6: [115, 116],
+    7: [117, 118],
+    8: [119, 120],
+    9: [121, 122],
+    10: [123, 124],
+    11: [125, 126],
+    12: [127, 128]
+};
+
+const pageMap = book === "student-book"
+    ? studentBookPages
+    : activityBookPages;
+
+
+function updateInteractiveNavigation() {
+
+    const currentUnitPages = pageMap[unit] || [];
+
+    const currentIndex = currentUnitPages.indexOf(page);
+
+    if (currentIndex === -1) {
+
+        previousPageBtn.disabled = true;
+        nextPageBtn.disabled = true;
+
+        pagePosition.textContent = `PAGE ${page}`;
+
+        return;
+    }
+
+    previousPageBtn.disabled =
+        unit === 1 && currentIndex === 0;
+
+    nextPageBtn.disabled =
+        unit === 12 &&
+        currentIndex === currentUnitPages.length - 1;
+
+    pagePosition.textContent =
+        `UNIT ${String(unit).padStart(2, "0")} | PAGE ${page}`;
+}
+
+
+function navigateInteractivePage(direction) {
+
+    const currentUnitPages = pageMap[unit] || [];
+
+    const currentIndex = currentUnitPages.indexOf(page);
+
+    if (currentIndex === -1) return;
+
+    let targetUnit = unit;
+    let targetPage;
+
+    const targetIndex = currentIndex + direction;
+
+    if (targetIndex >= 0 && targetIndex < currentUnitPages.length) {
+
+        targetPage = currentUnitPages[targetIndex];
+
+    } else {
+
+        targetUnit = unit + direction;
+
+        const targetUnitPages = pageMap[targetUnit];
+
+        if (!targetUnitPages || !targetUnitPages.length) return;
+
+        targetPage = direction === 1
+            ? targetUnitPages[0]
+            : targetUnitPages[targetUnitPages.length - 1];
+
+    }
+
+    const selectedBook = interactiveParams.get("book") || "student";
+
+    const newUrl = new URL(window.location.href);
+
+    newUrl.searchParams.set("book", selectedBook);
+    newUrl.searchParams.set("unit", targetUnit);
+    newUrl.searchParams.set("page", targetPage);
+
+    window.location.href = newUrl.toString();
+}
+
+
+previousPageBtn.addEventListener("click", () => {
+    navigateInteractivePage(-1);
+});
+
+nextPageBtn.addEventListener("click", () => {
+    navigateInteractivePage(1);
+});
+
+updateInteractiveNavigation();
 
 const unitFolder = `unit-${String(unit).padStart(2, "0")}`;
 
