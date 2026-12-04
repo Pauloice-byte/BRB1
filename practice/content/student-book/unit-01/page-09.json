@@ -5,7 +5,7 @@
     "title": "Listening - Company Profile",
     "activities": [
         {
-            "id": "activity-01",
+            "id": "activity-06",
             "type": "multiple-choice",
             "title": "Listening Comprehension",
             "instructions": "Listen to the recording and answer questions 1–9.",
@@ -18,99 +18,94 @@
             },
             "questions": [
                 {
-                    "question": "How old is the company?",
-                    "options": [
-                        "Option A",
-                        "over 150 years old",
-                        "Option C"
-                                        ],
-                    "answer": 1
-                },
-                {
-                    "question": "What products does it produce?",
-                    "options": [
-                        "Option A",
-                        "Option B",
-                        "Option C"
-                   ],
-                    "answer": 0
-                },
-                {
-                    "question": "What is its annual revenue?",
-                    "options": [
-                        "Option A",
-                        "Option B",
-                        "Option C"
-                             ],
-                    "answer": 0
-                },
-                {
-                    "question": "Where is the head office?",
-                    "options": [
-                        "Option A",
-                        "Option B",
-                        "Option C"
-                          ],
-                    "answer": 0
-                },
-                {
-                    "question": "How many factories does it have?",
-                    "options": [
-                        "Option A",
-                        "Option B",
-                        "Option C"
-                        
-                    ],
-                    "answer": 0
-                },
-                {
-                    "question": "How many employees does it have?",
-                    "options": [
-                        "Option A",
-                        "Option B",
-                        "Option C"
-                     
-                    ],
-                    "answer": 0
-                },
-                {
-                    "question": "Is employee training important for the company?",
-                    "options": [
-                        "Option A",
-                        "Option B",
-                        "Option C"
-                   
-                    ],
-                    "answer": 0
-                },
-                {
-                    "question": "Does the company help local communities?",
-                    "options": [
-                        "Option A",
-                        "Option B",
-                        "Option C"
-                    
-                    ],
-                    "answer": 0
-                },
-                {
-                    "question": "Is it a green company?",
-                    "options": [
-                        "Option A",
-                        "Option B",
-                        "Option C"
-                    
-                    ],
-                    "answer": 0
+                   "question": "How old is the company?",
+        "options": [
+            "50 years old",
+            "over 150 years old",
+            "100 years old"
+        ],
+        "answer": 1
+    },
+    {
+        "question": "What products does it produce?",
+        "options": [
+            "cars and shoes",
+            "computers and mobile phones",
+            "baby products, food and drink products"
+        ],
+        "answer": 2
+    },
+    {
+        "question": "What is its annual revenue?",
+        "options": [
+            "90 million Swiss francs",
+            "9 billion Swiss francs",
+            "90 billion Swiss francs"
+        ],
+        "answer": 2
+    },
+    {
+        "question": "Where is the head office?",
+        "options": [
+            "Geneva in Switzerland",
+            "Vevey in Switzerland",
+            "Zurich in Switzerland"
+        ],
+        "answer": 1
+    },
+    {
+        "question": "How many factories does it have?",
+        "options": [
+            "447",
+            "250",
+            "520"
+        ],
+        "answer": 0
+    },
+    {
+        "question": "How many employees does it have?",
+        "options": [
+            "over 100,000",
+            "over 200,000",
+            "over 300,000"
+        ],
+        "answer": 2
+    },
+    {
+        "question": "Is employee training important for the company?",
+        "options": [
+            "No, it isn't",
+            "Yes, it is",
+            "Only for managers"
+        ],
+        "answer": 1
+    },
+    {
+        "question": "Does the company help local communities?",
+        "options": [
+            "No, it doesn't",
+            "Only in Switzerland",
+            "Yes, it does"
+        ],
+        "answer": 2
+    },
+    {
+        "question": "Is it a green company?",
+        "options": [
+            "Yes, it is",
+            "No, it isn't",
+            "Only in some countries"
+        ],
+        "answer": 0
                 }
             ]
         },
 
         {
-    "id": "activity-02",
+    "id": "activity-07",
     "type": "short-answer",
     "title": "Listening - Company Information",
-    "instructions": "Listen to the conversation and write the information about the company.",
+    "instructions": "Listen to the conversation and write the information about the company, write each number in full. e.g. two hundred and fifty",
          "media": {
                 "type": "audio",
                 "src": "../audios/student-book-audios/unit_1/page9_Track_1.3.mp3",
@@ -121,19 +116,19 @@
     "questions": [
         {
             "question": "Number of countries:",
-            "answer": "165"
+            "answer": "One hundred and sixty five"
         },
         {
             "question": "Number of factories:",
-            "answer": "89"
+            "answer": "Eighty nine"
         },
         {
             "question": "Number of employees:",
-            "answer": "305000"
+            "answer": "Three hundred and five thousand"
         },
         {
             "question": "Annual sales:",
-            "answer": "17.8 billion"
+            "answer": "Seventeen point eight billion"
         }
     ]
 },
