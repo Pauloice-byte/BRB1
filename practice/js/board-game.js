@@ -351,7 +351,7 @@
        MODAL
     ====================================================== */
 
-   function showModal(title, message, buttons, options = {}) {
+  function showModal(title, message, buttons, options = {}) {
 
     const modal = activeGame.modal;
 
@@ -365,7 +365,6 @@
 
     actions.innerHTML = "";
 
-    // Accept either an array of elements or a DocumentFragment
     if (buttons instanceof DocumentFragment) {
 
         actions.appendChild(buttons);
@@ -376,24 +375,15 @@
             actions.appendChild(button);
         });
 
+    } else if (buttons instanceof Node) {
+
+        actions.appendChild(buttons);
+
     }
 
     modal.dataset.mode = options.mode || "";
 
 }
-
-        modal.dataset.mode = options.mode || "";
-
-    }
-
-
-    function hideModal() {
-
-        activeGame.modal.hidden = true;
-
-        activeGame.modal.dataset.mode = "";
-
-    }
 
 
     /* ======================================================
