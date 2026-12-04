@@ -8,11 +8,28 @@ const freePracticeView = document.getElementById("free-practice-view");
 
 const interactivePageView = document.getElementById("interactive-page-view");
 
+const practiceParams = new URLSearchParams(window.location.search);
+
+const currentInteractivePage = Number(practiceParams.get("page") || 0);
+
+
+/* RESTORE INTERACTIVE PAGE AFTER REFRESH */
+
+if (currentInteractivePage === 11) {
+
+    practiceHome.style.display = "none";
+    freePracticeView.style.display = "none";
+    interactivePageView.style.display = "block";
+
+}
+
+
+/* NAVIGATION */
 
 document.getElementById("free-practice-btn").addEventListener("click", () => {
 
     practiceHome.style.display = "none";
-
+    interactivePageView.style.display = "none";
     freePracticeView.style.display = "block";
 
 });
@@ -21,7 +38,7 @@ document.getElementById("free-practice-btn").addEventListener("click", () => {
 document.getElementById("interactive-page-btn").addEventListener("click", () => {
 
     practiceHome.style.display = "none";
-
+    freePracticeView.style.display = "none";
     interactivePageView.style.display = "block";
 
 });
@@ -30,7 +47,6 @@ document.getElementById("interactive-page-btn").addEventListener("click", () => 
 document.getElementById("free-practice-back").addEventListener("click", () => {
 
     freePracticeView.style.display = "none";
-
     practiceHome.style.display = "block";
 
 });
@@ -39,7 +55,6 @@ document.getElementById("free-practice-back").addEventListener("click", () => {
 document.getElementById("interactive-page-back").addEventListener("click", () => {
 
     interactivePageView.style.display = "none";
-
     practiceHome.style.display = "block";
 
 });
