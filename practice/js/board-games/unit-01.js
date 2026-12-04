@@ -6,7 +6,7 @@ window.PoliglotaBoardGames[1] = {
 
     title: "Unit 1 – Board Game",
 
-    boardImage: "images/board-games/unit-01.png",
+    boardImage: "games/unit-01.png",
 
     columns: 5,
     rows: 10,
