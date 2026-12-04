@@ -351,23 +351,36 @@
        MODAL
     ====================================================== */
 
-    function showModal(title, message, buttons, options = {}) {
+   function showModal(title, message, buttons, options = {}) {
 
-        const modal = activeGame.modal;
+    const modal = activeGame.modal;
 
-        modal.hidden = false;
+    modal.hidden = false;
 
-        modal.querySelector("h2").textContent = title;
+    modal.querySelector("h2").textContent = title;
 
-        modal.querySelector("p").textContent = message || "";
+    modal.querySelector("p").textContent = message || "";
 
-        const actions = modal.querySelector(".pg-modal-actions");
+    const actions = modal.querySelector(".pg-modal-actions");
 
-        actions.innerHTML = "";
+    actions.innerHTML = "";
 
-        (buttons || []).forEach(button => {
+    // Accept either an array of elements or a DocumentFragment
+    if (buttons instanceof DocumentFragment) {
+
+        actions.appendChild(buttons);
+
+    } else if (Array.isArray(buttons)) {
+
+        buttons.forEach(button => {
             actions.appendChild(button);
         });
+
+    }
+
+    modal.dataset.mode = options.mode || "";
+
+}
 
         modal.dataset.mode = options.mode || "";
 
