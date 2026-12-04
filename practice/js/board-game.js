@@ -338,6 +338,54 @@
         color: #71848a;
         font-size: 11px;
     }
+.pg-how-to-play {
+    width: 100%;
+    margin-bottom: 22px;
+    padding: 18px 20px;
+    background: rgba(13, 57, 73, 0.96);
+    border: 1px solid rgba(72, 224, 130, 0.35);
+    border-radius: 14px;
+    color: #fff;
+}
+
+.pg-how-to-play h3 {
+    margin: 0 0 14px;
+    color: #48e082;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.pg-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pg-rule {
+    padding: 11px 13px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pg-rule strong {
+    color: #48e082;
+}
+
+.pg-rule-directions {
+    color: #48e082;
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .pg-rules-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
     @media(max-width: 800px) {
 
@@ -1376,6 +1424,56 @@
         container.innerHTML = `
 
             <section class="pg-board-game">
+            <div class="pg-how-to-play">
+    <h3>HOW TO PLAY</h3>
+
+    <div class="pg-rules-grid">
+
+        <div class="pg-rule">
+            <strong>1. START:</strong>
+            Start on your Player A or Player B square.
+        </div>
+
+        <div class="pg-rule">
+            <strong>2. TAKE TURNS:</strong>
+            Move one square in one of three directions:
+            <span class="pg-rule-directions">↙ ↓ ↘</span>
+        </div>
+
+        <div class="pg-rule">
+            <strong>3. BLUE SQUARE:</strong>
+            Answer the question written on the square.
+        </div>
+
+        <div class="pg-rule">
+            <strong>4. YELLOW SQUARE:</strong>
+            Look at the answer and ask a suitable question.
+        </div>
+
+        <div class="pg-rule">
+            <strong>5. CORRECT:</strong>
+            Move one square:
+            <span class="pg-rule-directions">↙ ↓ ↘</span>.
+            Then wait for your next turn.
+        </div>
+
+        <div class="pg-rule">
+            <strong>INCORRECT:</strong>
+            Move one square:
+            <span class="pg-rule-directions">← →</span>.
+            Then wait for your next turn.
+        </div>
+
+        <div class="pg-rule">
+            <strong>6. JOKER:</strong>
+            Answer the teacher's question. The first player to answer correctly moves
+            <span class="pg-rule-directions">↙ ↓ ↘</span>.
+            The other player moves
+            <span class="pg-rule-directions">↖ ↑ ↗</span>.
+        </div>
+
+    </div>
+</div>
 
                 <div class="pg-game-top">
 
