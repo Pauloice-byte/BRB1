@@ -5,7 +5,7 @@
     "title": "Unit 1 - Page 10",
     "activities": [
         {
-            "id": "activity-01",
+            "id": "activity-02",
             "type": "short-answer",
             "title": "Meeting Someone at a Conference",
             "instructions": "Listen to Gianluca introducing himself to Carmen at a conference. Make notes about the following information.",
@@ -32,7 +32,7 @@
             ]
         },
         {
-            "id": "activity-02",
+            "id": "activity-03",
             "type": "cloze",
             "title": "Introducing Yourself",
             "instructions": "Complete what Gianluca says. Then listen again and check your answers.",
@@ -83,7 +83,7 @@
             ]
         },
         {
-            "id": "activity-03",
+            "id": "activity-04",
             "type": "matching",
             "title": "Matching Questions and Responses",
             "instructions": "Match questions 1–8 in Exercise 3 to Carmen's responses a–h. Then listen and check your answers.",
