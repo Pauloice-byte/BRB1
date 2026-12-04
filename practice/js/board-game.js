@@ -427,35 +427,35 @@
        RENDER PLAYER TOKENS
     ====================================================== */
 
-    function renderTokens() {
+  function renderTokens() {
 
-        activeGame.players.forEach((player, index) => {
+    activeGame.players.forEach((player, index) => {
 
-            const token = activeGame.tokenElements[index];
+        const token = activeGame.tokenElements[index];
 
-            const point = coords(player.position);
+        const point = coords(player.position);
 
-            token.style.left = `${point.left}%`;
+        token.style.left = `${point.left}%`;
+        token.style.top = `${point.top}%`;
 
-            token.style.top = `${point.top}%`;
+        token.querySelector(".pg-token-vehicle").textContent =
+            player.vehicle;
 
-            token.textContent = player.vehicle;
+        token.querySelector(".pg-token-label").textContent =
+            player.name;
 
-            token.querySelector(".pg-token-label").textContent =
-                player.name;
+    });
 
-        });
+    activeGame.playerPills.forEach((pill, index) => {
 
-        activeGame.playerPills.forEach((pill, index) => {
+        pill.classList.toggle(
+            "active",
+            index === activeGame.currentPlayer
+        );
 
-            pill.classList.toggle(
-                "active",
-                index === activeGame.currentPlayer
-            );
+    });
 
-        });
-
-    }
+}
 
 
     /* ======================================================
