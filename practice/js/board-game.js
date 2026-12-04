@@ -1001,10 +1001,12 @@
               />
 
              <div class="pg-token" id="pg-token-a">
+    <span class="pg-token-vehicle">🚗</span>
     <span class="pg-token-label">Player A</span>
 </div>
 
 <div class="pg-token player-b" id="pg-token-b">
+    <span class="pg-token-vehicle">🚙</span>
     <span class="pg-token-label">Player B</span>
 </div>
 
