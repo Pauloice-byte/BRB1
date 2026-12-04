@@ -147,19 +147,19 @@
     },
     "questions": [
         {
-            "text": "1. Sorry, can you {{blank}}?",
+            "text": "Sorry, can you {{blank}}?",
             "answer": ["say that again"]
         },
         {
-            "text": "2. Sorry, can you {{blank}} a bit {{blank}}?",
+            "text": "Sorry, can you {{blank}} a bit {{blank}}?",
             "answer": ["speak", "more slowly"]
         },
         {
-            "text": "3. Sorry, {{blank}} employees do you have?",
+            "text": "Sorry, {{blank}} employees do you have?",
             "answer": ["how many"]
         },
         {
-            "text": "4. And {{blank}} your annual sales {{blank}}?",
+            "text": "And {{blank}} your annual sales {{blank}}?",
             "answer": ["what are", "again"]
         }
     ]
