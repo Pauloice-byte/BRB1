@@ -1071,34 +1071,51 @@
 
     function nextTurn(previousIndex) {
 
-        activeGame.currentPlayer =
-            previousIndex === 0 ? 1 : 0;
+    // Automatically suggest the other player
+    const suggestedPlayer = previousIndex === 0 ? 1 : 0;
 
-        renderTokens();
+    activeGame.currentPlayer = suggestedPlayer;
 
-        const player =
-            activeGame.players[activeGame.currentPlayer];
+    renderTokens();
 
-        setStage("next-turn");
+    setStage("next-turn");
 
-        setPanel(
-            "Next turn",
-            `${player.name}, it's your turn. Move to a neighbouring rectangle.`
-        );
+    setPanel(
+        "Who plays next?",
+        "The teacher can follow the normal turn order or choose either player."
+    );
 
-        clearActions();
+    clearActions();
 
-        addAction(
-            makeButton(
-                "Choose movement",
-                "",
-                () => showTurnMovement(activeGame.currentPlayer)
-            )
-        );
+    // Player A selection
+    addAction(
+        makeButton(
+            `Player A: ${activeGame.players[0].name}`,
+            suggestedPlayer === 0 ? "correct" : "secondary",
+            () => {
+                activeGame.currentPlayer = 0;
+                saveGame();
+                showTurnMovement(0);
+            }
+        )
+    );
 
-        saveGame();
+    // Player B selection
+    addAction(
+        makeButton(
+            `Player B: ${activeGame.players[1].name}`,
+            suggestedPlayer === 1 ? "correct" : "secondary",
+            () => {
+                activeGame.currentPlayer = 1;
+                saveGame();
+                showTurnMovement(1);
+            }
+        )
+    );
 
-    }
+    saveGame();
+
+}
 
 
     /* ======================================================
