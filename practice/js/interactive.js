@@ -50,9 +50,9 @@ const book = requestedBook === "student" || !requestedBook
     ? "student-book"
     : requestedBook;
 
-const unit = Number(interactiveParams.get("unit") || 1);
+let unit = Number(interactiveParams.get("unit") || 1);
 
-const page = Number(interactiveParams.get("page") || 1);
+let page = Number(interactiveParams.get("page") || 1);
 
    /* =========================================
    INTERACTIVE PAGE NAVIGATION
@@ -165,34 +165,29 @@ function navigateInteractivePage(direction) {
 
     }
 
-    const selectedBook = interactiveParams.get("book") || "student";
+    // Update current page without reloading the website
+    unit = targetUnit;
+    page = targetPage;
 
+    // Update URL so refreshing preserves the current page
     const newUrl = new URL(window.location.href);
 
-    newUrl.searchParams.set("book", selectedBook);
-    newUrl.searchParams.set("unit", targetUnit);
-    newUrl.searchParams.set("page", targetPage);
+    newUrl.searchParams.set(
+        "book",
+        interactiveParams.get("book") || "student"
+    );
 
-    window.location.href = newUrl.toString();
+    newUrl.searchParams.set("unit", unit);
+    newUrl.searchParams.set("page", page);
+
+    window.history.replaceState({}, "", newUrl);
+
+    // Close results from the previous page
+    closeResultsModal();
+
+    // Load the new page directly
+    loadInteractivePage();
 }
-
-
-previousPageBtn.addEventListener("click", () => {
-    navigateInteractivePage(-1);
-});
-
-nextPageBtn.addEventListener("click", () => {
-    navigateInteractivePage(1);
-});
-
-updateInteractiveNavigation();
-
-const unitFolder = `unit-${String(unit).padStart(2, "0")}`;
-
-const pageFile = `page-${String(page).padStart(2, "0")}.json`;
-
-
-let interactiveActivities = [];
 
    /* =========================================
    RESULTS MODAL FUNCTIONS
@@ -271,6 +266,28 @@ function closeResultsModal() {
 ========================================= */
 
 async function loadInteractivePage() {
+       // Reset previous page content
+    interactiveActivities = [];
+
+    interactiveContainer.innerHTML = `
+        <div class="loading-message">
+            Loading interactive page...
+        </div>
+    `;
+
+    // Update page information
+    document.getElementById("interactive-unit-label").textContent =
+        `UNIT ${String(unit).padStart(2, "0")}`;
+
+    document.getElementById("interactive-page-label").textContent =
+        `PAGE ${page}`;
+
+    // Restore controls before checking the page type
+    checkInteractiveBtn.style.display = "";
+    showAnswersBtn.style.display = "";
+    tryAgainBtn.style.display = "";
+
+    updateInteractiveNavigation();
 
     // =====================================
     // PAGE 11: LOAD BOARD GAME
@@ -305,6 +322,10 @@ async function loadInteractivePage() {
     // =====================================
     // ALL OTHER PAGES: EXISTING JSON SYSTEM
     // =====================================
+
+      const unitFolder = `unit-${String(unit).padStart(2, "0")}`;
+
+    const pageFile = `page-${String(page).padStart(2, "0")}.json`;
 
     const contentPath =
         `content/${book}/${unitFolder}/${pageFile}`;
