@@ -54,6 +54,8 @@ let unit = Number(interactiveParams.get("unit") || 1);
 
 let page = Number(interactiveParams.get("page") || 1);
 
+   let interactiveActivities = [];
+
    /* =========================================
    INTERACTIVE PAGE NAVIGATION
 ========================================= */
@@ -188,6 +190,17 @@ function navigateInteractivePage(direction) {
     // Load the new page directly
     loadInteractivePage();
 }
+   /* =========================================
+   NAVIGATION BUTTON EVENTS
+========================================= */
+
+previousPageBtn.addEventListener("click", () => {
+    navigateInteractivePage(-1);
+});
+
+nextPageBtn.addEventListener("click", () => {
+    navigateInteractivePage(1);
+});
 
    /* =========================================
    RESULTS MODAL FUNCTIONS
