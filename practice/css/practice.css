@@ -2346,6 +2346,7 @@ body {
 ========================================= */
 
 .interactive-page-navigation {
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2354,41 +2355,68 @@ body {
     margin: 25px 0;
     padding: 18px 0;
 
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+
 }
 
 .interactive-page-navigation button {
+
     padding: 12px 22px;
 
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 8px;
 
-    background: #48e082;
-    color: #123d32;
+    background: linear-gradient(
+        135deg,
+        #165b74,
+        #0d3949
+    );
+
+    color: #ffffff;
 
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
 
     cursor: pointer;
-    transition: 0.2s ease;
+
+    transition: all 0.25s ease;
+
 }
 
 .interactive-page-navigation button:hover:not(:disabled) {
+
+    background: linear-gradient(
+        135deg,
+        #20758f,
+        #165b74
+    );
+
+    border-color: rgba(255, 255, 255, 0.3);
+
     transform: translateY(-2px);
-    filter: brightness(1.08);
+
 }
 
 .interactive-page-navigation button:disabled {
+
     opacity: 0.3;
     cursor: not-allowed;
+
+    transform: none;
+
 }
 
 #interactive-page-position {
-    color: #ffffff;
-    font-size: 13px;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
+
+    letter-spacing: 1.2px;
+
     text-align: center;
+
 }
 
 @media (max-width: 600px) {
