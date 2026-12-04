@@ -1000,13 +1000,13 @@
                 alt="Unit ${unit} board game"
               />
 
-              <div class="pg-token" id="pg-token-a">
-                <span class="pg-token-label">Player A</span>
-              </div>
+             <div class="pg-token" id="pg-token-a">
+    <span class="pg-token-label">Player A</span>
+</div>
 
-              <div class="pg-token player-b" id="pg-token-b">
-                <span class="pg-token-label">Player B</span>
-              </div>
+<div class="pg-token player-b" id="pg-token-b">
+    <span class="pg-token-label">Player B</span>
+</div>
 
             </div>
 
