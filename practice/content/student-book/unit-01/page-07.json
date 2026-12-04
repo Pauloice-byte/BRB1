@@ -18,7 +18,7 @@
                 },
                 {
                     "type": "cloze",
-                    "text": "Other companies {{blank}} or Offer services.",
+                    "text": "Other companies {{blank}} or offer services.",
                     "answer": ["provide"]
                 },
                 {
