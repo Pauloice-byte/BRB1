@@ -124,17 +124,16 @@ function updateInteractiveNavigation() {
         return;
     }
 
-    previousPageBtn.disabled =
-        unit === 1 && currentIndex === 0;
+    // Disable Previous on the first page of each unit
+    previousPageBtn.disabled = currentIndex === 0;
 
+    // Disable Next on the last page of each unit
     nextPageBtn.disabled =
-        unit === 12 &&
         currentIndex === currentUnitPages.length - 1;
 
     pagePosition.textContent =
         `UNIT ${String(unit).padStart(2, "0")} | PAGE ${page}`;
 }
-
 
 function navigateInteractivePage(direction) {
 
@@ -144,34 +143,20 @@ function navigateInteractivePage(direction) {
 
     if (currentIndex === -1) return;
 
-    let targetUnit = unit;
-    let targetPage;
-
     const targetIndex = currentIndex + direction;
 
-    if (targetIndex >= 0 && targetIndex < currentUnitPages.length) {
-
-        targetPage = currentUnitPages[targetIndex];
-
-    } else {
-
-        targetUnit = unit + direction;
-
-        const targetUnitPages = pageMap[targetUnit];
-
-        if (!targetUnitPages || !targetUnitPages.length) return;
-
-        targetPage = direction === 1
-            ? targetUnitPages[0]
-            : targetUnitPages[targetUnitPages.length - 1];
-
+    // Do not allow navigation outside the current unit
+    if (
+        targetIndex < 0 ||
+        targetIndex >= currentUnitPages.length
+    ) {
+        return;
     }
 
-    // Update current page without reloading the website
-    unit = targetUnit;
-    page = targetPage;
+    // Update current page
+    page = currentUnitPages[targetIndex];
 
-    // Update URL so refreshing preserves the current page
+    // Update URL without reloading Practice Zone
     const newUrl = new URL(window.location.href);
 
     newUrl.searchParams.set(
@@ -184,10 +169,8 @@ function navigateInteractivePage(direction) {
 
     window.history.replaceState({}, "", newUrl);
 
-    // Close results from the previous page
     closeResultsModal();
 
-    // Load the new page directly
     loadInteractivePage();
 }
    /* =========================================
