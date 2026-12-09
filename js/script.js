@@ -308,17 +308,17 @@ function loadActivityUnit(unitNumber) {
     let pageNumbers = [];
     switch(unitNumber) {
         case "1": pageNumbers = [106,107]; break;
-        case "2": pageNumbers = [107,108]; break;
-        case "3": pageNumbers = [109,110]; break;
-        case "4": pageNumbers = [111,112]; break;
-        case "5": pageNumbers = [113,114]; break;
-        case "6": pageNumbers = [115,116]; break;
-        case "7": pageNumbers = [117,118]; break;
-        case "8": pageNumbers = [119,120]; break;
-        case "9": pageNumbers = [121,122]; break;
-        case "10": pageNumbers = [123,124]; break;
-        case "11": pageNumbers = [125,126]; break;
-        case "12": pageNumbers = [127,128]; break;
+        case "2": pageNumbers = [108,109]; break;
+        case "3": pageNumbers = [110,111]; break;
+        case "4": pageNumbers = [112,113]; break;
+        case "5": pageNumbers = [114,115]; break;
+        case "6": pageNumbers = [116,117]; break;
+        case "7": pageNumbers = [118,119]; break;
+        case "8": pageNumbers = [120,121]; break;
+        case "9": pageNumbers = [122,123]; break;
+        case "10": pageNumbers = [124,125]; break;
+        case "11": pageNumbers = [126,127]; break;
+        case "12": pageNumbers = [128,129]; break;
         default: pageNumbers = []; break;
     }
 
