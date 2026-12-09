@@ -784,7 +784,7 @@ else {
     const studentBookAudioTracks = {
         1: {7:["page7_Track_1.1"],9:["page9_Track_1.2","page9_Track_1.3"],10:["page10_Track_1.4","page10_Track_1.5"],11:["page11_Track_1.6"]},
         2: {13:["page13_Track_2.1"],14:["page14_Track_2.2"],15:["page15_Track_2.3","page15_Track_2.4","page15_Track_2.5"],16:["page16_Track_2.6"]},
-
+         3: {18:["page18_Track_08"],19:["page19_Track_3.1"],20:["page20_Track_3.2","page20_Track_3.3"],21:["page21_Track_11"],22:["page22_Track_12"]},
 
 
 
@@ -797,7 +797,7 @@ else {
     const activityBookAudioTracks = {
         1: {4:["page4_Track_02"],6:["page6_Track_03"],7:["page7_Track_04"]},
         2: {10:["page10_Track_05"],12:["page12_Track_06"],16:["page16_Track_07"]},
-        3: {18:["page18_Track_08"],19:["page19_Track_3.1"],20:["page20_Track_10"],21:["page21_Track_11"],22:["page22_Track_12"]},
+        3: {18:["page18_Track_08"],19:["page19_Track_3.1"],20:["page20_Track_3.2","page20_Track_3.3"],21:["page21_Track_11"],22:["page22_Track_12"]},
         4: {24:["page24_Track_13"],25:["page25_Track_14"],26:["page26_Track_15"],28:["page28_Track_16"]},
         5: {34:["page34_Track_18"],36:["page36_Track_19"],38:["page38_Track_20"]},
         6: {40:["page40_Track_21"],41:["page41_Track_22"],42:["page42_Track_23"],46:["page46_Track_24"]},
