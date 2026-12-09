@@ -784,13 +784,17 @@ else {
     const studentBookAudioTracks = {
         1: {7:["page7_Track_1.1"],9:["page9_Track_1.2","page9_Track_1.3"],10:["page10_Track_1.4","page10_Track_1.5"],11:["page11_Track_1.6"]},
         2: {13:["page13_Track_2.1"],14:["page14_Track_2.2"],15:["page15_Track_2.3","page15_Track_2.4","page15_Track_2.5"],16:["page16_Track_2.6"]},
-         3: {18:["page18_Track_08"],19:["page19_Track_3.1"],20:["page20_Track_3.2","page20_Track_3.3"],21:["page21_Track_11"],22:["page22_Track_12"]},
-
-
-
-
-
-        
+        3: {19:["page19_Track_3.1"],20:["page20_Track_3.2","page20_Track_3.3"],21:["page21_Track_3.4"],22:["page22_Track_3.5"],23:["page23_Track_3.6"]},
+        4: {27:["page27_Track_4.1"],28:["page28_Track_4.2"],29:["page29_Track_4.2","page29_Track_4.3"],30:["page30_Track_4.4"]},
+        5: {33:["page33_Track_5.1"],34:["page34_Track_5.2","page34_Track_5.3"],35:["page35_Track_5.3","page35_Track_5.4"],36:["page36_Track_5.5"]},
+        6: {39:["page39_Track_6.1"],40:["page40_Track_6.2","page40_Track_6.3","page40_Track_6.4"],41:["page41_Track_6.3"],42:["page42_Track_6.5"]},
+        7: {47:["page47_Track_7.1"],48:["page48_Track_7.2"],49:["page49_Track_7.3"],50:["page50_Track_7.4"]},
+        8: {53:["page53_Track_8.1"],54:["page54_Track_8.2"],55:["page55_Track_8.3"],56:["page56_Track_8.4"],57:["page57_Track_8.5"]},
+        9: {59:["page59_Track_9.1","page59_Track_9.2"],60:["page60_Track_9.3"],61:["page61_Track_9.4"],62:["page62_Track_9.5"]},
+        10: {67:["page67_Track_10.1"],68:["page68_Track_10.2"],69:["page69_Track_10.3"],70:["page70_Track_10.4"]},
+        11: {73:["page73_Track_11.1"],74:["page74_Track_11.2","page74_Track_11.3"],75:["page75_Track_11.4"],76:["page76_Track_11.5"]},
+        12: {79:["page79_Track_12.1"],80:["page80_Track_12.2"],81:["page81_Track_12.3","page81_Track_12.4"],82:["page82_Track_12.5"]}
+       
     };
 
     // Define audio tracks for all units (Activity Book)
